@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-midnight: #050907;
+  --color-forest-deep: #0b1b14;
+  --color-forest: #122c20;
+  --color-burgundy-deep: #4d0d17;
+  --color-burgundy: #7a1624;
+  --color-champagne: #e6c27a;
+  --color-gold: #d4af37;
+  --color-ivory: #f7e7ce;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #050907;
+    color: #f7e7ce;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes borderGlowSweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes swayGentle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes twinkleStar {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes bulbGlow {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-gold-shimmer {
+  background-size: 200% 200%;
+  animation: goldShimmer 6s ease infinite;
+}
+
+.animate-border-sweep {
+  animation: borderGlowSweep 9s linear infinite;
+}
+
+.animate-sway {
+  transform-origin: top center;
+  animation: swayGentle 5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkleStar 3.2s ease-in-out infinite;
+}
+
+.animate-bulb {
+  animation: bulbGlow 2.8s ease-in-out infinite;
+}
+
+/* Luxury smoked obsidian-emerald surface (safe over WebGL without heavy backdrop-blur stalls) */
+.luxury-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 29, 22, 0.9) 0%,
+    rgba(7, 13, 10, 0.94) 55%,
+    rgba(30, 10, 14, 0.88) 100%
+  );
+  box-shadow:
+    0 24px 60px -15px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 0 rgba(230, 194, 122, 0.22);
+}
+
+.luxury-gold-text {
+  background: linear-gradient(
+    135deg,
+    #fff4d8 0%,
+    #e6c27a 38%,
+    #d4af37 68%,
+    #f7e7ce 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gold-shimmer,
+  .animate-border-sweep,
+  .animate-sway,
+  .animate-float-slow,
+  .animate-twinkle,
+  .animate-bulb {
+    animation: none !important;
+  }
+}

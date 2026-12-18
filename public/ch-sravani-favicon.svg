@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#102C1E" />
+      <stop offset="55%" stop-color="#07150E" />
+      <stop offset="100%" stop-color="#2A0B12" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5D6" />
+      <stop offset="48%" stop-color="#E6C27A" />
+      <stop offset="100%" stop-color="#A87E29" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="2.5" />
+  <rect x="6.5" y="6.5" width="51" height="51" rx="10.5" stroke="#E6C27A" stroke-opacity="0.32" stroke-width="1" />
+  <!-- Top 4-point holiday star -->
+  <path d="M32 9 L33.6 13.1 L37.7 14.7 L33.6 16.3 L32 20.4 L30.4 16.3 L26.3 14.7 L30.4 13.1 Z" fill="url(#goldGrad)" />
+  <!-- Editorial CS Monogram for CH. SRAVANI -->
+  <text
+    x="32"
+    y="45.5"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="27"
+    font-weight="700"
+    letter-spacing="-1"
+    fill="url(#goldGrad)"
+  >CS</text>
+</svg>

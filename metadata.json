@@ -1,0 +1,6 @@
+{
+  "name": "Secret Santa Gift Reveal",
+  "description": "An ultra-premium, cinematic Secret Santa gift reveal experience with 3D animations, festive snowfall, and surprise messages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
