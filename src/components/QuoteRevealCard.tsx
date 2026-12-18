@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Layers, List, Sparkles } from 'lucide-react';
 import { GIFT_RECEIVER_NAME, SECRET_SANTA_QUOTES } from '../data/quotes';
 
 interface QuoteRevealCardProps {
@@ -36,6 +36,7 @@ export function QuoteRevealCard({
 
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+  const [showAllQuotes, setShowAllQuotes] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -155,7 +156,7 @@ export function QuoteRevealCard({
             />
 
             {/* Card Header Metadata + Wax Seal Medallion */}
-            <div className="relative mb-6 flex items-center justify-between gap-4 border-b border-[#E6C27A]/15 pb-4 text-xs tracking-[0.2em] text-[#E6C27A]/80 uppercase">
+            <div className="relative mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#E6C27A]/15 pb-4 text-xs tracking-[0.2em] text-[#E6C27A]/85 uppercase">
               <div className="flex items-center gap-3">
                 <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#E6C27A]/55 bg-[#0A1711]">
                   <img
@@ -167,68 +168,121 @@ export function QuoteRevealCard({
                 </div>
                 <span>For {GIFT_RECEIVER_NAME}</span>
               </div>
-              <span className="font-semibold tabular-nums text-[#F7E7CE]">
-                {currentIndex + 1} / {total}
-              </span>
+
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setShowAllQuotes((v) => !v)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#E6C27A]/35 bg-[#0B1B14] px-2.5 py-1 text-[11px] font-medium tracking-wider text-[#F7E7CE] transition-colors hover:border-[#E6C27A] hover:text-[#FFF4D8] whitespace-nowrap shrink-0"
+                >
+                  {showAllQuotes ? (
+                    <>
+                      <Layers className="h-3.5 w-3.5 text-[#E6C27A]" aria-hidden="true" />
+                      <span>Card View</span>
+                    </>
+                  ) : (
+                    <>
+                      <List className="h-3.5 w-3.5 text-[#E6C27A]" aria-hidden="true" />
+                      <span>View All 15</span>
+                    </>
+                  )}
+                </button>
+                <span className="font-semibold tabular-nums text-[#FFF4D8]">
+                  {currentIndex + 1} / {total}
+                </span>
+              </div>
             </div>
 
-          {/* Kinetic Word-by-Word Animated Quote Display */}
-          <div className="relative flex min-h-[160px] items-center justify-center sm:min-h-[185px]">
-            <AnimatePresence mode="wait" custom={direction}>
-              <motion.blockquote
-                key={currentIndex}
-                custom={direction}
-                initial={
-                  reducedMotion
-                    ? { opacity: 1 }
-                    : { opacity: 0, x: direction * 28, y: 12 }
-                }
-                animate={{ opacity: 1, x: 0, y: 0 }}
-                exit={
-                  reducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: direction * -28, y: -10 }
-                }
-                transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-                className="font-editorial text-center text-2xl leading-snug font-semibold italic sm:text-3xl md:text-[2.15rem]"
-              >
-                <span className="luxury-gold-text drop-shadow-[0_0_22px_rgba(230,194,122,0.3)]">
-                  “
-                  {words.map((word, wIdx) => (
-                    <motion.span
-                      key={`${currentIndex}-${wIdx}`}
-                      initial={
-                        reducedMotion
-                          ? { opacity: 1 }
-                          : { opacity: 0, y: 10, filter: 'blur(4px)' }
-                      }
-                      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                      transition={{
-                        delay: reducedMotion ? 0 : 0.04 * wIdx,
-                        duration: 0.36,
-                        ease: [0.16, 1, 0.3, 1],
-                      }}
-                      className="inline-block"
-                    >
-                      {word}
-                      {wIdx < words.length - 1 ? '\u00A0' : ''}
-                    </motion.span>
-                  ))}
-                  ”
-                </span>
-              </motion.blockquote>
-            </AnimatePresence>
-          </div>
+          {showAllQuotes ? (
+            <div className="relative max-h-[380px] space-y-2.5 overflow-y-auto pr-1.5 text-left">
+              {SECRET_SANTA_QUOTES.map((item, idx) => {
+                const isActive = idx === currentIndex;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => {
+                      onSelectIndex(idx);
+                      setShowAllQuotes(false);
+                    }}
+                    className={`flex w-full cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
+                      isActive
+                        ? 'border-[#E6C27A]/70 bg-[#122C20]/90'
+                        : 'border-[#E6C27A]/20 bg-[#08130E]/85 hover:border-[#E6C27A]/50'
+                    }`}
+                  >
+                    <span className="mt-0.5 shrink-0 font-semibold tabular-nums text-xs text-[#E6C27A]">
+                      {String(idx + 1).padStart(2, '0')}.
+                    </span>
+                    <span className="font-editorial text-lg leading-snug font-medium text-[#FFF6DF] sm:text-xl">
+                      “{item}”
+                    </span>
+                  </button>
+                );
+              })}
+              <p className="pt-2 text-center text-xs tracking-[0.2em] text-[#E6C27A] uppercase">
+                — Warmest wishes for {GIFT_RECEIVER_NAME}, from your Secret Santa
+              </p>
+            </div>
+          ) : (
+            <>
+              {/* Kinetic Word-by-Word Animated Quote Display */}
+              <div className="relative flex min-h-[165px] items-center justify-center sm:min-h-[190px]">
+                <AnimatePresence mode="wait" custom={direction}>
+                  <motion.blockquote
+                    key={currentIndex}
+                    custom={direction}
+                    initial={
+                      reducedMotion
+                        ? { opacity: 1 }
+                        : { opacity: 0, x: direction * 24, y: 10 }
+                    }
+                    animate={{ opacity: 1, x: 0, y: 0 }}
+                    exit={
+                      reducedMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, x: direction * -24, y: -8 }
+                    }
+                    transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+                    className="font-editorial text-center text-2xl leading-snug font-semibold italic text-[#FFF6DF] [text-shadow:0_2px_24px_rgba(230,194,122,0.34)] sm:text-3xl md:text-[2.15rem]"
+                  >
+                    <span className="text-[#E6C27A]">“</span>
+                    {words.map((word, wIdx) => (
+                      <motion.span
+                        key={`${currentIndex}-${wIdx}`}
+                        initial={
+                          reducedMotion
+                            ? { opacity: 1 }
+                            : { opacity: 0, y: 8 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          delay: reducedMotion ? 0 : 0.025 * wIdx,
+                          duration: 0.28,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className="inline-block text-[#FFF6DF]"
+                      >
+                        {word}
+                        {wIdx < words.length - 1 ? '\u00A0' : ''}
+                      </motion.span>
+                    ))}
+                    <span className="text-[#E6C27A]">”</span>
+                  </motion.blockquote>
+                </AnimatePresence>
+              </div>
 
-          {isLast && (
-            <motion.p
-              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.5 }}
-              className="mt-2 text-center text-xs tracking-[0.2em] text-[#E6C27A] uppercase"
-            >
-              — Warmest wishes for {GIFT_RECEIVER_NAME}, from your Secret Santa
-            </motion.p>
+              {isLast && (
+                <motion.p
+                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3, duration: 0.45 }}
+                  className="mt-2 text-center text-xs tracking-[0.2em] text-[#E6C27A] uppercase"
+                >
+                  — Warmest wishes for {GIFT_RECEIVER_NAME}, from your Secret Santa
+                </motion.p>
+              )}
+            </>
           )}
 
           {/* Interactive Progress Segments */}
